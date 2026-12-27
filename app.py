@@ -34,9 +34,9 @@ def make_server(port=8765,data_dir=None):
             if path=='/api/tasks':
                 with lock:self.send(200,{'tasks':tasks,'summary':summary(tasks)})
             elif path=='/health':self.send(200,{'ok':True,'mode':'local-training'})
-            elif path in ['/','/app.js','/style.css']:
+            elif path in ['/','/app.js','/style.css','/index.html']:
                 file=ROOT/'web'/('index.html' if path=='/' else path[1:])
-                mime={'/':'text/html; charset=utf-8','/app.js':'text/javascript; charset=utf-8','/style.css':'text/css; charset=utf-8'}[path]
+                mime={'/':'text/html; charset=utf-8','/index.html':'text/html; charset=utf-8','/app.js':'text/javascript; charset=utf-8','/style.css':'text/css; charset=utf-8'}.get(path,'application/octet-stream')
                 self.send(200,file.read_bytes(),mime)
             else:self.send(404,{'error':'Страница не найдена.'})
         def do_POST(self):

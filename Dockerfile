@@ -5,6 +5,7 @@ WORKDIR /app
 COPY app.py logic.py ./
 COPY web ./web
 COPY tests ./tests
+COPY index.html ./index.html
 
 ENV HOST=0.0.0.0
 
