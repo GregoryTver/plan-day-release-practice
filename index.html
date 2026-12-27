@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>План на день — релизная практика</title>
+<style>
+  :root{ --paper:#F2F4F3; --card:#FFFFFF; --ink:#22303B; --soft:#5E6D77; --line:#D9DFDC; --accent:#2A6B57; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+  .wrap{max-width:900px;margin:0 auto;padding:36px 22px 60px}
+  h1{font-size:32px;margin:8px 0 6px}
+  .sub{color:var(--soft);font-size:16px}
+  h2{font-size:21px;margin:32px 0 10px}
+  p{margin:8px 0}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{font-family:system-ui,sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.06em;background:#E9EEEA}
+  code{font-family:Consolas,monospace;background:#E9EEEA;padding:1px 5px;border-radius:4px;font-size:14px}
+  pre{background:#22303B;color:#D9E4DF;padding:14px 16px;border-radius:8px;overflow-x:auto;font-family:Consolas,monospace;font-size:13px;line-height:1.5}
+  .stage{display:flex;gap:12px;margin:14px 0;align-items:flex-start}
+  .stage .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;font-size:15px}
+  .stage .txt{padding-top:3px}
+  .sign{margin-top:30px;color:var(--soft);font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>План на день — релизная практика</h1>
+  <div class="sub">Крошечное приложение и большой инженерный цикл: независимая проверка, три исправления, revert, защита данных, сдача по SHA.</div>
+
+  <h2>Релизный цикл</h2>
+  <div class="stage"><div class="num">1</div><div class="txt"><b>Старт с ошибками.</b> Исходная версия намеренно испорчена: из 9 тестов 3 падают. Сохранена в Git: <code>Save training start</code>, метка <code>v0-start</code>.</div></div>
+  <div class="stage"><div class="num">2</div><div class="txt"><b>Независимая проверка.</b> Отдельный чат проверял приложение по REQUIREMENTS.txt, не по обещаниям разработки: сценарии и факты — в <code>reports/SCENARIOS.txt</code>.</div></div>
+  <div class="stage"><div class="num">3</div><div class="txt"><b>Три исправления — по одной строке, по одной причине за раз:</b> границы названия (<code>Fix title lower boundary</code>), счётчики «Осталось/Готово» (<code>Fix completed counter</code>), сохранение списка после перезапуска (<code>Fix saved task loading</code>). Метка <code>v1-ready</code>.</div></div>
+  <div class="stage"><div class="num">4</div><div class="txt"><b>Учебный revert.</b> Отмена заголовка и её отработка: история данных сохраняется, ошибочный коммит откатывается без правок вручную.</div></div>
+  <div class="stage"><div class="num">5</div><div class="txt"><b>Безопасность данных.</b> <code>.env</code> и <code>runtime</code> вне Git; частная копия проекта; восстановление из архива в новую папку; новое дело пережило перезапуск восстановленного приложения.</div></div>
+  <div class="stage"><div class="num">6</div><div class="txt"><b>Сдача по SHA.</b> Архив сдачи <code>handover/…f29a8c2-v2.zip</code> привязан к коммиту; критерии приёмки (16 пунктов, 2 части) закрыты.</div></div>
+
+  <h2>Приложение</h2>
+  <p>Добавление дел (название 3–60 символов), отметка выполненных, счётчики «Осталось» и «Готово» по фактам, фильтры (все / оставшиеся / выполненные), сохранение списка в <code>runtime/tasks.json</code> — переживает обновление страницы и перезапуск Python. Только стандартная библиотека, только локально.</p>
+  <pre>python app.py          →  http://127.0.0.1:8765
+python -m unittest discover -s tests -v     →  Ran 9 tests — OK
+
+# В Docker (порт 8104):
+docker compose up -d --build</pre>
+
+  <h2>История Git (12 коммитов)</h2>
+  <pre>f29a8c2  (HEAD -&gt; master) Ignore virtualenvs and restored copies
+6ec9d38  Revert &quot;Change training heading&quot;
+4da8efd  Change training heading
+8b48ead  (tag: v1-ready) Fix saved task loading
+30d5a75  Ignore local notes and private backups
+527d008  Revert &quot;Change training heading&quot;
+8858f76  Change training heading
+c8973e2  Fix completed counter
+56174fc  Fix title lower boundary
+a3f03ce  Revert &quot;Зелёная палитра оформления&quot;
+b5171b7  Зелёная палитра оформления
+5c44094  (tag: v0-start) Save training start
+</pre>
+
+  <h2>Отчёты независимой проверки</h2>
+  <p><code>reports/</code>: SCENARIOS (сценарии и факты), BUGS, CHECKS, FORM-CHECK, FLOW-CHECK, RECOVERY (восстановление из архива), SAFETY (безопасность данных), VERSIONS (SHA и метки), FINAL (итог сдачи). Критерии приёмки — 16 пунктов, 2 части — в <code>критерии-приёмки.txt</code>.</p>
+
+  <p class="sign">Учебная практика курса по работе с нейросетями (декабрь 2026).</p>
+</div>
+</body>
+</html>
