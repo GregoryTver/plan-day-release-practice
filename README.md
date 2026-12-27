@@ -39,9 +39,20 @@ Python: только стандартная библиотека. Нужны Pyt
 
 ## Запуск
 
+Вариант 1 — без Docker:
+
 ```text
 python app.py        →  http://127.0.0.1:8765
 ```
+
+Вариант 2 — Docker:
+
+```bash
+docker compose up -d --build
+```
+
+Страница будет на <http://localhost:8104>. Остановить: `docker compose down`
+в папке проекта.
 
 Тесты (после исправлений — все проходят):
 
