@@ -1,0 +1,106 @@
+commit f29a8c273df941f8a9aa65f50902a4e0604725ad
+Author: GregoryTver <churkin.gr@gmail.com>
+Date: Fri Dec 18 18:09:44 2026 +0300
+Subject: Ignore virtualenvs and restored copies
+
+
+ .gitignore | 7 +++++++
+ 1 file changed, 7 insertions(+)
+commit 6ec9d3835a6e1cadb0e4155b8a320528734c5e1c
+Author: GregoryTver <churkin.gr@gmail.com>
+Date: Fri Dec 18 18:05:52 2026 +0300
+Subject: Revert "Change training heading"
+
+
+ web/index.html | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+commit 4da8efdb4404a30d1303e912e9ff41ae7f0bf165
+Author: GregoryTver <churkin.gr@gmail.com>
+Date: Fri Dec 18 18:01:03 2026 +0300
+Subject: Change training heading
+
+
+ web/index.html | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+commit 8b48eadb51ea965c677d43fe1421d0e17661e8c4
+Author: GregoryTver <churkin.gr@gmail.com>
+Date: Fri Dec 18 17:54:13 2026 +0300
+Subject: Fix saved task loading
+
+
+ logic.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+commit 30d5a75f6f9f57f715f334081f580212a9009ca8
+Author: GregoryTver <churkin.gr@gmail.com>
+Date: Fri Dec 18 17:35:41 2026 +0300
+Subject: Ignore local notes and private backups
+
+
+ .gitignore | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+commit 527d008ec9d4c2aef1fcb28590b30965a1a4b145
+Author: GregoryTver <churkin.gr@gmail.com>
+Date: Fri Dec 18 17:28:16 2026 +0300
+Subject: Revert "Change training heading"
+
+
+ web/index.html | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+commit 8858f76b1e0b533ec1a5ba9c2677d5201b284576
+Author: GregoryTver <churkin.gr@gmail.com>
+Date: Fri Dec 18 17:25:00 2026 +0300
+Subject: Change training heading
+
+
+ web/index.html | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+commit c8973e28b8f123d79d867042e00d9435702e36d6
+Author: GregoryTver <churkin.gr@gmail.com>
+Date: Fri Dec 18 17:16:04 2026 +0300
+Subject: Fix completed counter
+
+
+ logic.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+commit 56174fce731a103f8d7b96702b182aabebaa62f0
+Author: GregoryTver <churkin.gr@gmail.com>
+Date: Fri Dec 18 17:00:43 2026 +0300
+Subject: Fix title lower boundary
+
+
+ logic.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+commit a3f03ce24ee450adfb3492520010027d6f176587
+Author: GregoryTver <churkin.gr@gmail.com>
+Date: Fri Dec 18 16:08:27 2026 +0300
+Subject: Revert "Зелёная палитра оформления"
+
+
+ web/style.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+commit b5171b7d5fc6e790bb2fa50eacbad42be7a702fb
+Author: GregoryTver <churkin.gr@gmail.com>
+Date: Fri Dec 18 15:57:44 2026 +0300
+Subject: Зелёная палитра оформления
+
+
+ web/style.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+commit 5c440944afe0b7bf96d0749d7f9e90977afa2d52
+Author: GregoryTver <churkin.gr@gmail.com>
+Date: Fri Dec 18 15:11:23 2026 +0300
+Subject: Save training start
+
+
+ .env.example        |  2 ++
+ .gitignore          |  7 +++++
+ AGENTS.md           | 10 ++++++++
+ README.txt          | 18 +++++++++++++
+ REQUIREMENTS.txt    | 13 ++++++++++
+ app.py              | 73 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ logic.py            | 47 ++++++++++++++++++++++++++++++++++
+ tests/test_logic.py | 37 +++++++++++++++++++++++++++
+ web/app.js          |  6 +++++
+ web/index.html      |  6 +++++
+ web/style.css       |  1 +
+ 11 files changed, 220 insertions(+)

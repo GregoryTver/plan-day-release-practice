@@ -1,0 +1,12 @@
+f29a8c2  (HEAD -> master) Ignore virtualenvs and restored copies
+6ec9d38  Revert "Change training heading"
+4da8efd  Change training heading
+8b48ead  (tag: v1-ready) Fix saved task loading
+30d5a75  Ignore local notes and private backups
+527d008  Revert "Change training heading"
+8858f76  Change training heading
+c8973e2  Fix completed counter
+56174fc  Fix title lower boundary
+a3f03ce  Revert "Зелёная палитра оформления"
+b5171b7  Зелёная палитра оформления
+5c44094  (tag: v0-start) Save training start
