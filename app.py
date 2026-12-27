@@ -10,7 +10,12 @@ ROOT=Path(__file__).resolve().parent
 def make_server(port=8765,data_dir=None):
     data_path=Path(data_dir or ROOT/'runtime')/'tasks.json'
     tasks=load_tasks(data_path);lock=threading.RLock()
-    host=f'127.0.0.1:{port}';origin='http://'+host
+    import os
+    bind_host=os.environ.get('HOST','127.0.0.1')  # в Docker: 0.0.0.0, иначе порт-маппинг не работает
+    host=f'127.0.0.1:{port}';origin='http://'+host  # локальный адрес — как в терминале
+    # при публикации на другом порту (Docker) разрешаем и внешний адрес из переменной
+    public_host=os.environ.get('PUBLIC_HOST','')  # например 'localhost:8104'
+    allowed_hosts={host} | ({public_host} if public_host else set())
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):pass
         def send(self,status,data,mime='application/json; charset=utf-8'):
@@ -20,7 +25,7 @@ def make_server(port=8765,data_dir=None):
             self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'")
             self.end_headers();self.wfile.write(raw)
         def check_host(self):
-            if self.headers.get('Host')!=host:
+            if self.headers.get('Host') not in allowed_hosts:
                 self.send(403,{'error':'Откройте точный локальный адрес из терминала.'});return False
             return True
         def do_GET(self):
@@ -36,7 +41,7 @@ def make_server(port=8765,data_dir=None):
             else:self.send(404,{'error':'Страница не найдена.'})
         def do_POST(self):
             if not self.check_host():return
-            if self.headers.get('Origin')!=origin:return self.send(403,{'error':'Действие разрешено только из локального приложения.'})
+            if self.headers.get('Origin') not in {'http://'+h for h in allowed_hosts}:return self.send(403,{'error':'Действие разрешено только из локального приложения.'})
             try:
                 size=int(self.headers.get('Content-Length','0'))
                 if not 0<size<=16_384:raise ValueError('Неверный размер запроса.')
@@ -56,7 +61,7 @@ def make_server(port=8765,data_dir=None):
             except (ValueError,json.JSONDecodeError):self.send(400,{'error':'Введите название от 3 до 60 символов.','field':'title'})
             except KeyError:self.send(404,{'error':'Дело не найдено. Обновите страницу.'})
             except OSError:self.send(500,{'error':'Не удалось сохранить данные. Остановите приложение и проверьте папку runtime.'})
-    return ThreadingHTTPServer(('127.0.0.1',port),Handler)
+    return ThreadingHTTPServer((bind_host,port),Handler)
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--port',type=int,default=8765);p.add_argument('--data-dir',type=Path);a=p.parse_args()

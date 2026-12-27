@@ -1,0 +1,12 @@
+# Запуск:  docker compose up -d --build   → приложение на http://localhost:8104
+# Остановка: docker compose down
+services:
+  web:
+    build: .
+    container_name: plan-day-release-practice
+    environment:
+      HOST: "0.0.0.0"
+      PUBLIC_HOST: "localhost:8104"
+    ports:
+      - "8104:8765"
+    restart: unless-stopped
